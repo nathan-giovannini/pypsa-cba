@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.pixi/
+.snakemake/
+.ipynb_checkpoints/
+build/
+dist/
+results/
+examples/synthetic/results/
+*.nc
+!examples/synthetic/network.nc
+.DS_Store

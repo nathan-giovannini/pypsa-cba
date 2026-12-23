@@ -1,0 +1,6 @@
+scenario,operation,project,affected_projects
+reference,reference,,
+without_existing_interconnector,toot,Existing interconnector,Existing interconnector
+with_candidate_interconnector,pint,Candidate interconnector,Candidate interconnector
+all_projects,all,,Candidate interconnector
+no_projects,none,,Existing interconnector

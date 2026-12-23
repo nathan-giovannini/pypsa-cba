@@ -1,0 +1,46 @@
+study: synthetic
+network: network.nc
+results_dir: results
+project_costs: project_costs.csv
+country_costs: country_costs.csv
+
+solver:
+  name: highs
+  threads: 1
+  options: {}
+
+economics:
+  base_year: 2024
+  study_year: 2040
+  start_year: 2035
+  lifespan_years: 25
+  discount_rate: 0.04
+
+welfare:
+  voll: 3000
+  country_column: country
+  bus_prefix_length: 2
+  country_aliases: {}
+  rent_split: 0.5
+
+compensation:
+  cases: [1a, 1b, 1c, 2a, 2b, 2c]
+  benefit_threshold: 0.10
+  north_sea: [DE, DK, NL, BE, GB, FR]
+
+projects:
+  - name: Existing interconnector
+    type: toot
+    assets:
+      links: [EXISTING_IC]
+
+  - name: Candidate interconnector
+    type: pint
+    components:
+      links:
+        - name: CANDIDATE_IC
+          bus0: DE1
+          bus1: GB1
+          p_nom: 20
+          efficiency: 0.98
+          marginal_cost: 0

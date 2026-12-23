@@ -1,0 +1,5 @@
+project,country,share,is_host
+Existing interconnector,DE,0.5,true
+Existing interconnector,GB,0.5,true
+Candidate interconnector,DE,0.5,true
+Candidate interconnector,GB,0.5,true

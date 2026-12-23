@@ -1,0 +1,11 @@
+check,passed
+selected_compensation_cases,true
+finite_benefits,true
+finite_costs,true
+sum_of_project_benefits,true
+bundle_costs,true
+balanced_transfers,true
+capex_receipt_caps,true
+country_net_position_identity,true
+volume_payment_balance,true
+framework2_has_no_unfunded_need,true

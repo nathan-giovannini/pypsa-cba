@@ -1,0 +1,51 @@
+# Paths are resolved relative to this file.
+study: my_study
+network: ../inputs/solved_2040.nc
+results_dir: ../results/my_study
+project_costs: project_costs.csv
+country_costs: country_costs.csv
+
+solver:
+  name: gurobi
+  threads: 1
+  options:
+    threads: 1
+
+economics:
+  base_year: 2024
+  study_year: 2040
+  start_year: 2035
+  lifespan_years: 25
+  discount_rate: 0.04
+
+welfare:
+  voll: 3000
+  country_column: country
+  bus_prefix_length: 2
+  country_aliases:
+    OBZ_BE: BE
+    OBZ_NL: NL
+  rent_split: 0.5
+
+compensation:
+  # Select any subset of: 1a, 1b, 1c, 2a, 2b, 2c.
+  cases: [1a, 1b, 1c, 2a, 2b, 2c]
+  benefit_threshold: 0.10
+  north_sea: [DE, DK, NL, BE, GB, FR]
+
+projects:
+  - name: Example TOOT link
+    type: toot
+    assets:
+      links: [EXISTING_INTERCONNECTOR]
+
+  - name: Example PINT link
+    type: pint
+    components:
+      links:
+        - name: CANDIDATE_INTERCONNECTOR
+          bus0: DE1
+          bus1: GB1
+          p_nom: 1000
+          efficiency: 0.98
+          marginal_cost: 0

@@ -1,0 +1,32 @@
+[workspace]
+name = "pypsa-cba"
+channels = ["conda-forge", "gurobi"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[dependencies]
+python = ">=3.11"
+pypsa = ">=0.30"
+pandas = ">=2.1"
+numpy = ">=1.26"
+pyyaml = ">=6"
+snakemake-minimal = ">=8"
+highspy = "*"
+netcdf4 = "*"
+gurobi = ">=12"
+matplotlib = ">=3.8"
+pytest = ">=8"
+ruff = ">=0.6"
+nbformat = "*"
+nbclient = "*"
+ipykernel = "*"
+
+[pypi-dependencies]
+pypsa-cba = { path = ".", editable = true }
+
+[tasks]
+run = "python -m pypsa_cba run --config config/study.yaml --jobs 4"
+validate = "python -m pypsa_cba validate --config config/study.yaml"
+test = "pytest"
+lint = "ruff check ."
+format = "ruff format ."
+example = "python examples/synthetic/run_example.py"

@@ -1,0 +1,5 @@
+project,country,share,is_host
+Example TOOT link,DE,0.5,true
+Example TOOT link,GB,0.5,true
+Example PINT link,DE,0.5,true
+Example PINT link,GB,0.5,true
